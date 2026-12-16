@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Black premium sedan</title>
+  <desc id="desc">A glossy black sport sedan under cinematic studio lighting.</desc>
+  <defs>
+    <linearGradient id="backdrop" x2="0" y2="1">
+      <stop stop-color="#242321"/>
+      <stop offset=".56" stop-color="#121313"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".55" cy=".5" r=".65">
+      <stop stop-color="#5c5141" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#121313" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paint" x1=".15" y1=".15" x2=".8" y2="1">
+      <stop stop-color="#55534f"/>
+      <stop offset=".16" stop-color="#171818"/>
+      <stop offset=".48" stop-color="#090a0b"/>
+      <stop offset=".74" stop-color="#282725"/>
+      <stop offset="1" stop-color="#070809"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#858078" stop-opacity=".76"/>
+      <stop offset=".18" stop-color="#292a29"/>
+      <stop offset=".72" stop-color="#090a0b"/>
+      <stop offset="1" stop-color="#171817"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9b9b95" stop-opacity=".86"/>
+      <stop offset=".18" stop-color="#33383a" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#111719"/>
+      <stop offset="1" stop-color="#646461" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x2="0" y2="1">
+      <stop stop-color="#f1d29a"/>
+      <stop offset="1" stop-color="#a97e45"/>
+    </linearGradient>
+    <radialGradient id="wheel" cx=".42" cy=".36" r=".7">
+      <stop stop-color="#424242"/>
+      <stop offset=".38" stop-color="#111213"/>
+      <stop offset=".72" stop-color="#030405"/>
+      <stop offset="1" stop-color="#262625"/>
+    </radialGradient>
+    <filter id="softShadow" x="-.3" y="-.5" width="1.6" height="2">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="glow" x="-.8" y="-.8" width="2.6" height="2.6">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#backdrop)"/>
+  <rect width="1200" height="560" fill="url(#halo)"/>
+  <path d="M0 516 1200 466v214H0Z" fill="#0a0b0c"/>
+  <path d="M0 520 1200 470" stroke="#b89a6b" stroke-opacity=".12"/>
+  <ellipse cx="615" cy="520" rx="455" ry="57" fill="#000" opacity=".82" filter="url(#softShadow)"/>
+  <ellipse cx="620" cy="517" rx="390" ry="27" fill="#c7a675" opacity=".13" filter="url(#glow)"/>
+
+  <!-- Rear quarter and long fastback roof -->
+  <path d="m429 337 91-124q29-36 88-41l184 7q48 2 82 35l91 112 75 34q35 15 48 47l16 43-24 38H186l-23-32 18-51q10-28 38-43l86-31Z" fill="url(#paint)" stroke="#77736b" stroke-opacity=".72" stroke-width="3"/>
+  <path d="m492 306 63-89q18-25 55-28l101 4 12 115Z" fill="url(#glass)" stroke="#b5aa97" stroke-opacity=".46" stroke-width="3"/>
+  <path d="m742 193 48 3q30 3 51 25l71 84-163-3Z" fill="url(#glass)" stroke="#b5aa97" stroke-opacity=".42" stroke-width="3"/>
+  <path d="m625 191 3 116m115-114-1 117" fill="none" stroke="#a79c89" stroke-opacity=".5" stroke-width="4"/>
+  <path d="m559 218 62-4m127 0 37 2" stroke="#e4d1b2" stroke-opacity=".22" stroke-width="3"/>
+  <path d="m502 310 368 4" stroke="#d2c5b0" stroke-opacity=".44" stroke-width="3"/>
+  <path d="m650 320-2 112m119-111-5 104m-119-5 123 2" fill="none" stroke="#a59a87" stroke-opacity=".38" stroke-width="3"/>
+  <path d="m699 325 41 2m-25 65 41 2" stroke="#dfd0b9" stroke-opacity=".68" stroke-width="4" stroke-linecap="round"/>
+  <path d="m505 318-57 19m418-23 47 17" stroke="#e2d2b6" stroke-opacity=".45" stroke-width="5"/>
+  <path d="m505 324 339 3" stroke="url(#goldLine)" stroke-opacity=".35" stroke-width="2"/>
+  <path d="m489 349 428 8m-426 62 438 7" stroke="#d2c6b1" stroke-opacity=".18" stroke-width="3"/>
+  <path d="m468 352 20 1m412 7 16 1" stroke="#d5cfbf" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Sculpted hood, front fascia and grille -->
+  <path d="m186 386 86-51 157-11 71 5 20 84-19 58-70 28-240-5-28-28 7-45Z" fill="url(#hood)" stroke="#807a70" stroke-opacity=".74" stroke-width="3"/>
+  <path d="m188 390 113-46 137-12 65 7-83 28-117 11Z" fill="#aaa398" opacity=".26"/>
+  <path d="m190 389 77-45 68-7-45 29Z" fill="#f4e5c5" opacity=".92" filter="url(#glow)"/>
+  <path d="m190 389 77-45 68-7-45 29Z" fill="#f6e5c4"/>
+  <path d="m190 399 88-23 46 1-57 17Z" fill="#101314" stroke="#b5a27f" stroke-opacity=".6" stroke-width="2"/>
+  <path d="m210 420 211-8 3 54-222 2Z" fill="#08090a" stroke="#989185" stroke-width="3"/>
+  <path d="m225 430 184-7m-181 17 183-6m-181 17 180-6m-164-26-1 43m27-44-1 43m28-44-1 43m28-44-1 42m28-43-1 42m28-43-1 40" stroke="#88857e" stroke-opacity=".57" stroke-width="3"/>
+  <path d="m184 478 236-8-8 28q-4 13-20 15l-179-5q-25-2-30-18Z" fill="#111314" stroke="#6f6d67" stroke-width="3"/>
+  <path d="m197 495 198 7" stroke="#c4a36e" stroke-opacity=".62" stroke-width="3"/>
+  <path d="m186 465 27-2-2 26-24-1Z" fill="#ead9b6"/>
+  <path d="m186 465 27-2-2 26-24-1Z" fill="#fff0cd" opacity=".7" filter="url(#glow)"/>
+
+  <!-- Wheels and machined alloy details -->
+  <g>
+    <circle cx="365" cy="465" r="83" fill="#020303" stroke="#55534e" stroke-width="6"/>
+    <circle cx="365" cy="465" r="66" fill="url(#wheel)" stroke="#858078" stroke-width="4"/>
+    <circle cx="365" cy="465" r="52" fill="#151718" stroke="#c0b9ab" stroke-opacity=".7" stroke-width="4"/>
+    <g stroke="#b8b5ad" stroke-width="7" stroke-linecap="round">
+      <path d="m365 418v94m-41-70 82 46m-82 0 82-46m-54-25 27 85m-27 0 27-85"/>
+    </g>
+    <circle cx="365" cy="465" r="13" fill="#8b897f" stroke="#d6d0c3" stroke-width="3"/>
+    <circle cx="365" cy="465" r="4" fill="#191a1b"/>
+  </g>
+  <g>
+    <circle cx="858" cy="467" r="78" fill="#020303" stroke="#55534e" stroke-width="6"/>
+    <circle cx="858" cy="467" r="62" fill="url(#wheel)" stroke="#858078" stroke-width="4"/>
+    <circle cx="858" cy="467" r="49" fill="#151718" stroke="#c0b9ab" stroke-opacity=".7" stroke-width="4"/>
+    <g stroke="#b8b5ad" stroke-width="7" stroke-linecap="round">
+      <path d="m858 423v88m-39-66 78 44m-78 0 78-44m-51-23 26 82m-26 0 26-82"/>
+    </g>
+    <circle cx="858" cy="467" r="12" fill="#8b897f" stroke="#d6d0c3" stroke-width="3"/>
+    <circle cx="858" cy="467" r="4" fill="#191a1b"/>
+  </g>
+  <path d="M284 399q27-28 80-29l24 2q-30 11-45 31l-11 37q-28 23-69 21l-20-2q23-23 29-60Z" fill="#050607" stroke="#a59a87" stroke-opacity=".5" stroke-width="3"/>
+  <path d="m783 391q22-23 69-22l26 4q-28 12-39 32l-10 38q-23 18-64 18l-20-2q22-24 27-68Z" fill="#050607" stroke="#a59a87" stroke-opacity=".48" stroke-width="3"/>
+
+  <path d="m271 337 124-10m-167 83 17 89m842-115 42 26" fill="none" stroke="#efe0c3" stroke-opacity=".22" stroke-width="4"/>
+  <path d="m137 552 875-25" stroke="#b99a69" stroke-opacity=".18" stroke-width="2"/>
+</svg>

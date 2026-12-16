@@ -1,0 +1,208 @@
+/* MUSAFIR luxury identity: jet black, deep burgundy and rose gold. */
+:root{
+  --safar-jet:#080808;
+  --safar-obsidian:#101010;
+  --safar-burgundy:#35121D;
+  --safar-wine:#702B3D;
+  --safar-rose:#C99A8B;
+  --safar-cream:#F7EFEA;
+  --safar-dark:#240C14;
+  --safar-card:#1B1518;
+  --safar-border:#493139;
+  --safar-hover:#A97870;
+  --ink:var(--safar-cream);
+  --muted:#B9AAAD;
+  --gold:var(--safar-rose);
+  --bg:var(--safar-jet);
+  --line:var(--safar-border);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--safar-jet);color:var(--safar-cream)}
+::selection{background:var(--safar-rose);color:var(--safar-dark)}
+:focus-visible{outline:2px solid var(--safar-rose);outline-offset:4px}
+.site-header{color:var(--safar-cream);background:linear-gradient(180deg,rgba(8,8,8,.56),transparent);transition:background .3s,padding .3s,border-color .3s}
+.site-header.scrolled{background:rgba(8,8,8,.94);border-bottom:1px solid rgba(73,49,57,.8);backdrop-filter:blur(16px)}
+.wordmark{letter-spacing:.24em}
+.wordmark-dot,.nav-book span,.hero-foot a span{color:var(--safar-rose)}
+.nav{gap:clamp(16px,2.5vw,34px)}
+.nav a:not(.nav-book),.nav .nav-login{position:relative;color:rgba(247,239,234,.82);transition:color .2s}
+.nav a:not(.nav-book)::after{position:absolute;right:0;bottom:-7px;left:0;height:1px;content:"";background:var(--safar-rose);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:not(.nav-book):hover::after,.nav a:not(.nav-book):focus-visible::after{transform:scaleX(1)}
+.nav a:not(.nav-book):hover,.nav .nav-login:hover{color:var(--safar-cream)}
+.nav-book{padding:12px 16px;border:1px solid rgba(201,154,139,.65);background:rgba(53,18,29,.35);transition:background .25s,border-color .25s,transform .25s}
+.nav-book:hover{transform:translateY(-2px);background:var(--safar-burgundy);border-color:var(--safar-rose)}
+.menu-toggle{color:var(--safar-cream)}
+.eyebrow{color:var(--safar-rose)}
+.cinematic-experience{background:var(--safar-jet)}
+.cinematic-viewport{background:radial-gradient(ellipse at 66% 46%,rgba(112,43,61,.48),transparent 46%),linear-gradient(120deg,var(--safar-jet),var(--safar-dark) 72%,#12090c)}
+.cinematic-shade,.cinema-shade{background:linear-gradient(90deg,rgba(8,8,8,.72),rgba(8,8,8,.16) 64%,rgba(8,8,8,.08)),linear-gradient(0deg,rgba(8,8,8,.56),transparent 35%,rgba(36,12,20,.18))}
+.cinema-copy{left:10vw;width:min(64vw,820px)}
+.cinema-scene h1,.cinema-scene h2{color:var(--safar-cream);text-wrap:balance}
+.cinema-scene h1{font-size:clamp(64px,10vw,142px);letter-spacing:-.08em;line-height:.82}
+.cinema-scene h1 em,.cinema-scene h2 em{color:var(--safar-rose)}
+.cinema-tagline{color:rgba(247,239,234,.72);letter-spacing:.19em!important}
+.fleet{background:radial-gradient(ellipse at 78% 12%,rgba(201,154,139,.1),transparent 36%),linear-gradient(112deg,#35121D 0%,#240C14 48%,#35121D 100%);border-block:1px solid rgba(201,154,139,.28)}
+.cinema-status{border-left-color:var(--safar-rose);background:rgba(8,8,8,.68);color:#e0d4d5}
+.cinema-progress i{background:var(--safar-rose)}
+.cinema-cta{margin-top:20px;box-shadow:0 12px 38px rgba(201,154,139,.15)}
+.button{transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.button-gold{background:var(--safar-rose);color:var(--safar-dark)}
+.button-gold:hover{background:var(--safar-hover);color:#fff8f5;box-shadow:0 10px 30px rgba(201,154,139,.18)}
+.button-ghost{color:var(--safar-cream);border-color:rgba(247,239,234,.45)}
+.marquee{background:var(--safar-dark);color:var(--safar-cream);border-color:rgba(201,154,139,.24)}
+.marquee-brand{background:linear-gradient(90deg,var(--safar-jet),var(--safar-dark),var(--safar-jet))}
+.marquee-brand .marquee-outline{-webkit-text-stroke-color:var(--safar-rose)}
+.marquee-brand .marquee-group span:nth-child(2n){color:var(--safar-rose)}
+.marquee-info{background:var(--safar-burgundy);color:var(--safar-cream)}
+.marquee-info i{color:var(--safar-rose)}
+.booking,.fleet,.why,.quote,.faq{background:var(--safar-jet);color:var(--safar-cream)}
+.booking{border-color:var(--safar-border)}
+.booking h2 em,.section-heading em,.story-content em,.comfort-copy em,.road-copy em,.why em,.how em,.quote em,.faq h2 em,.final-cta em{color:var(--safar-rose)}
+.booking-form .field{border-color:var(--safar-border);transition:border-color .2s,box-shadow .2s}
+.booking-form .field:focus-within{border-color:var(--safar-rose);box-shadow:0 1px 0 var(--safar-rose)}
+.field span,.search-note,.demo-note,.why .section-heading>p,.why-grid p,.faq-list p{color:var(--muted)}
+.field input,.field select{color:var(--safar-cream);accent-color:var(--safar-rose)}
+.field select option{background:var(--safar-card);color:var(--safar-cream)}
+.field input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(.15)}
+.filters{border-color:var(--safar-border)}
+.filter{color:#aa999d;transition:color .2s}
+.filter:hover,.filter.active{color:var(--safar-cream)}
+.filter.active:after{background:var(--safar-rose)}
+.filter sup,.text-link span{color:var(--safar-rose)}
+.text-link{color:var(--safar-cream);border-color:var(--safar-border);transition:color .2s,border-color .2s}
+.text-link:hover{color:var(--safar-rose);border-color:var(--safar-rose)}
+.fleet-toolbar{border-color:var(--safar-border)}
+.fleet-sort span{color:var(--muted)}
+.fleet-sort select{color:var(--safar-cream)}
+.fleet-sort option{background:var(--safar-card);color:var(--safar-cream)}
+.shortlist-toggle{color:var(--safar-cream)}
+.shortlist-toggle:hover,.shortlist-toggle[aria-expanded=true]{color:var(--safar-rose);border-color:var(--safar-rose)}
+.shortlist-toggle span{border-color:var(--safar-border);color:var(--safar-rose)}
+.car-card,.car-card:hover,.car-card:focus-within,.car-card.is-expanded{color:var(--safar-cream)}
+.car-card:hover,.car-card:focus-within,.car-card.is-expanded{border-color:var(--safar-border);background:linear-gradient(145deg,#24191d,var(--safar-card));box-shadow:0 20px 48px rgba(0,0,0,.36)}
+.car-image-wrap,.car-photo{background:#241b1e}
+.car-category{background:rgba(8,8,8,.76);border:1px solid rgba(201,154,139,.24);color:var(--safar-cream);backdrop-filter:blur(10px)}
+.car-brand,.car-price small,.car-specs{color:#b9aaad}
+.car-info h3{color:var(--safar-cream)}
+.car-price{color:var(--safar-rose)}
+.car-expand{border-color:var(--safar-border);color:#d6c8ca}
+.car-expand span,.car-actions button span,.car-actions .book-car span{color:var(--safar-rose)}
+.car-specs{border-color:var(--safar-border)}
+.car-actions button{color:var(--safar-cream)}
+.car-actions button:hover,.car-actions .book-car{color:var(--safar-rose)}
+.save-vehicle{border-color:rgba(247,239,234,.46);background:rgba(8,8,8,.72);color:var(--safar-cream)}
+.save-vehicle:hover,.save-vehicle.is-saved{border-color:var(--safar-rose);background:rgba(36,12,20,.9);color:var(--safar-rose)}
+.saved-shortlist{border-color:var(--safar-border);background:linear-gradient(135deg,rgba(112,43,61,.22),rgba(27,21,24,.96))}
+.saved-shortlist-heading p,.shortlist-empty{color:var(--muted)}
+.shortlist-close{border-color:var(--safar-border);background:var(--safar-card);color:var(--safar-cream)}
+.shortlist-item{border-color:var(--safar-border);background:var(--safar-card);color:var(--safar-cream)}
+.shortlist-item img{background:#241b1e}
+.shortlist-item-info span,.shortlist-item-info small{color:var(--muted)}
+.shortlist-item-controls button{border-color:var(--safar-border);color:var(--safar-cream)}
+.shortlist-item-controls button:hover:not(:disabled){border-color:var(--safar-rose);color:var(--safar-rose)}
+.shortlist-item.drop-before::before,.shortlist-item.drop-after::after{background:var(--safar-rose);box-shadow:0 0 14px rgba(201,154,139,.35)}
+.shortlist-undo{border-color:var(--safar-border);background:var(--safar-dark);color:var(--safar-cream)}
+.shortlist-undo button{color:var(--safar-rose)}
+.brand-strip{background:var(--safar-dark);border-color:var(--safar-border)}
+.brand-strip-label{color:#ad979b}
+.brand-track-group span{color:var(--safar-cream)}
+.story-panel:after{background:linear-gradient(90deg,rgba(8,8,8,.78),rgba(36,12,20,.12) 80%),linear-gradient(0deg,rgba(8,8,8,.54),transparent 50%)}
+.story-index{color:rgba(247,239,234,.68)}
+.comfort{background:radial-gradient(ellipse at 82% 48%,rgba(112,43,61,.5),transparent 54%),linear-gradient(115deg,var(--safar-dark),var(--safar-burgundy) 58%,#2b1119)}
+.comfort-image{filter:brightness(.74) saturate(.82)}
+.comfort-copy p,.story-content p{color:#d0c4c5}
+.road-image{filter:brightness(.58) saturate(.84)}
+.road-overlay{background:linear-gradient(0deg,rgba(8,8,8,.76),rgba(36,12,20,.2))}
+.why-grid article,.steps article{border-color:var(--safar-border)}
+.why-grid article>span,.steps article>span{color:var(--safar-rose)}
+.how{background:radial-gradient(ellipse at 78% 22%,rgba(112,43,61,.2),transparent 48%),var(--safar-obsidian);color:var(--safar-cream)}
+.how .steps article{border-color:rgba(201,154,139,.28)}
+.how .steps p{color:#d0c4c5}
+.quote{background:radial-gradient(ellipse at 50% 0,rgba(112,43,61,.24),transparent 65%),var(--safar-obsidian)}
+.quote blockquote{color:var(--safar-cream)}
+.quote-credit{color:#c1b3b5}
+.quote-credit>span{color:var(--safar-rose)}
+.faq{background:var(--safar-jet)}
+.faq>div:first-child::before{color:rgba(247,239,234,.42)}
+.faq-list details{border-color:var(--safar-border);background:linear-gradient(120deg,#1b1518,#141012);transition:border-color .3s,background .3s,transform .3s,box-shadow .3s}
+.faq-list details:hover,.faq-list details[open]{border-color:rgba(201,154,139,.62);background:linear-gradient(120deg,#24171c,#171113);box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.faq-list summary::before{color:var(--safar-rose)}
+.faq-list summary span{border-color:rgba(201,154,139,.36);color:var(--safar-rose)}
+.faq-list details[open] summary span{background:var(--safar-rose);color:var(--safar-dark)}
+.final-cta{background:linear-gradient(120deg,rgba(8,8,8,.84),rgba(36,12,20,.78)),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=82') center 54%/cover;color:var(--safar-cream)}
+.final-cta .eyebrow{color:var(--safar-rose)}
+.footer{background:linear-gradient(110deg,var(--safar-jet),var(--safar-dark));color:var(--safar-cream)}
+.footer-links>div>span,.footer-bottom{color:#bcaeb0}
+.footer a{transition:color .2s}
+.footer a:hover{color:var(--safar-rose)}
+.footer-bottom{border-color:rgba(73,49,57,.9)}
+.account-dialog,.booking-dialog,.car-dialog{background:var(--safar-card);color:var(--safar-cream);border-color:var(--safar-border)}
+.account-dialog::backdrop,.booking-dialog::backdrop,.car-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+.dialog-close{color:var(--safar-cream);border-color:var(--safar-border)}
+.account-field,.booking-summary,.booking-dialog-actions .button-ghost{border-color:var(--safar-border)}
+.account-field span,.booking-dialog-intro,.account-intro,.account-note,.booking-note{color:var(--muted)}
+.account-field input{background:var(--safar-obsidian);color:var(--safar-cream);border-color:var(--safar-border)}
+.account-field input:focus{border-color:var(--safar-rose)}
+.account-tabs{border-color:var(--safar-border)}
+.account-tab.is-active{color:var(--safar-rose);border-color:var(--safar-rose)}
+.booking-summary dt{color:var(--muted)}
+.booking-summary .booking-total{color:var(--safar-rose)}
+.my-bookings{border-color:var(--safar-border);background:var(--safar-card)}
+.my-booking-card,.account-booking-item{border-color:var(--safar-border);background:rgba(8,8,8,.3)}
+.my-booking-state,.my-booking-total,.account-booking-item strong{color:var(--safar-rose)}
+.has-mouse-spotlight .mouse-spotlight{opacity:0;pointer-events:none}
+.has-mouse-spotlight .mouse-spotlight.is-visible{opacity:.55;background:radial-gradient(360px circle at var(--spot-x) var(--spot-y),rgba(201,154,139,.11),transparent 72%)}
+@media(max-width:760px){
+  .cinema-copy{left:7vw;top:34%;width:86vw}
+  .cinema-scene h1{font-size:clamp(58px,15vw,92px)}
+  .cinema-scene h2{font-size:clamp(46px,11vw,74px)}
+  .nav.open{background:rgba(8,8,8,.98);border:1px solid var(--safar-border);box-shadow:0 20px 55px rgba(0,0,0,.42)}
+  .nav a:not(.nav-book)::after{bottom:-4px}
+  .fleet-toolbar{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .nav a:not(.nav-book)::after{transition:none}
+  .button,.car-card,.car-photo,.faq-list details{transition-duration:.01ms!important}
+}
+
+/* Refined glass navigation and hidden browser scrollbar. */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0;height:0;display:none}
+.site-header{
+  min-height:82px;
+  padding:15px clamp(22px,5vw,76px);
+  border-bottom:1px solid rgba(201,154,139,.18);
+  background:linear-gradient(100deg,rgba(8,8,8,.86),rgba(36,12,20,.78) 55%,rgba(8,8,8,.88));
+  backdrop-filter:blur(18px) saturate(125%);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+.site-header::after{position:absolute;right:5vw;bottom:-1px;left:5vw;height:1px;content:"";background:linear-gradient(90deg,transparent,rgba(201,154,139,.42),transparent);pointer-events:none}
+.site-header.scrolled{min-height:72px;padding-top:11px;padding-bottom:11px;background:rgba(8,8,8,.94);border-bottom-color:rgba(201,154,139,.22)}
+.wordmark{display:inline-flex;flex-direction:column;gap:3px;font-size:23px;line-height:1;letter-spacing:.25em}
+.wordmark::after{content:"DRIVE IN STYLE";color:rgba(247,239,234,.56);font:600 7px/1 var(--sans);letter-spacing:.25em}
+.wordmark-dot{color:var(--safar-rose);text-shadow:0 0 16px rgba(201,154,139,.45)}
+.nav{gap:clamp(18px,2.4vw,34px)}
+.nav a:not(.nav-book){font-size:10px;letter-spacing:.035em}
+.nav .nav-login{padding:10px 0;color:rgba(247,239,234,.68);font-size:10px}
+.nav-book{padding:12px 17px;border:1px solid rgba(201,154,139,.64);background:linear-gradient(135deg,rgba(201,154,139,.16),rgba(112,43,61,.38));color:var(--safar-cream);font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.18)}
+.nav-book span{margin-left:12px;color:var(--safar-rose)}
+.nav-book:hover{background:linear-gradient(135deg,var(--safar-wine),var(--safar-burgundy));box-shadow:0 10px 28px rgba(112,43,61,.28)}
+@media(max-width:760px){
+  .site-header{min-height:72px;padding:12px 7vw}
+  .site-header.scrolled{min-height:66px;padding:9px 7vw}
+  .wordmark{font-size:20px}
+  .menu-toggle{width:42px;height:42px;border:1px solid rgba(201,154,139,.3);border-radius:50%;background:rgba(27,21,24,.84);box-shadow:inset 0 1px rgba(255,255,255,.06)}
+  .nav.open{top:calc(100% + 8px);right:7vw;left:7vw;padding:18px;background:linear-gradient(145deg,rgba(27,21,24,.98),rgba(36,12,20,.98));border:1px solid var(--safar-border);border-radius:3px;backdrop-filter:blur(18px)}
+  .nav.open a:not(.nav-book),.nav.open .nav-login{padding:12px 8px;font-size:11px}
+  .nav.open .nav-book{justify-content:center;margin-top:5px}
+}
+
+/* Keep the 3D showcase as a regular hero instead of a scroll-pinned story. */
+.cinematic-experience{height:auto;min-height:100svh;overflow:hidden}
+.cinematic-viewport{position:relative;top:auto;height:100svh;min-height:620px}
+.cinema-progress,.cinema-scroll{display:none!important}
+.cinema-scene:not(.is-active){display:none}
+.cinema-scene.is-active{visibility:visible;opacity:1;transform:none}
+@media(max-width:760px){.cinematic-viewport{min-height:560px}}
