@@ -1,15 +1,15 @@
-const commons = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1200`;
-const cars = [
-  {brand:'Mahindra',name:'Scorpio-N',category:'SUV',gear:'Manual / Automatic',fuel:'Diesel',seats:7,price:5400,image:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=82',alt:'Dark SUV on a mountain road'},
-  {brand:'Mahindra',name:'XUV700',category:'SUV',gear:'Automatic',fuel:'Diesel',seats:7,price:5200,image:commons('2023 Mahindra XUV700 AX7L front.jpg'),alt:'Mahindra XUV700 in dark finish'},
-  {brand:'Hyundai',name:'Creta',category:'SUV',gear:'Automatic',fuel:'Petrol',seats:5,price:3800,image:commons('2024 Hyundai Creta 1.5 MPi SX(O) (India) front view.png'),alt:'2024 Hyundai Creta in India'},
-  {brand:'Toyota',name:'Fortuner',category:'Premium',gear:'Automatic',fuel:'Diesel',seats:7,price:8900,image:commons('Toyota Fortuner.jpg'),alt:'Toyota Fortuner SUV'},
-  {brand:'Honda',name:'City',category:'Sedan',gear:'Automatic',fuel:'Petrol',seats:5,price:3200,image:commons('2022 Honda City ZX i-VTEC (India) front view.jpg'),alt:'Honda City sedan'},
-  {brand:'Maruti Suzuki',name:'Swift',category:'Hatchback',gear:'Manual',fuel:'Petrol',seats:5,price:2100,image:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=82',alt:'Compact hatchback for city travel'},
-];
+const cars = [];
+ (async function startApp(){
 const grid=document.querySelector('#car-grid');
+const fleetState=document.createElement('p');fleetState.className='fleet-state';fleetState.setAttribute('role','status');fleetState.setAttribute('aria-live','polite');grid.before(fleetState);fleetState.textContent='Loading available vehicles…';
+try { const response=await window.MusafirVehicles.list(); cars.push(...response.data); }
+catch(error){ fleetState.textContent=`${error.message} Refresh to try again.`;fleetState.classList.add('is-error'); }
+if(!cars.length&&!fleetState.classList.contains('is-error'))fleetState.textContent='No vehicles are available right now.';else if(cars.length)fleetState.hidden=true;
+document.querySelector('.demo-note').hidden=!window.MUSAFIR_CONFIG.seedData.enabled;
+document.querySelector('.filters').hidden=!cars.length;
 const formatPrice=n=>new Intl.NumberFormat('en-IN').format(n);
 let activeFilter='All',activeSort='featured';
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const savedKey='safar-saved-vehicles';
 let savedNames=[];
 try{const stored=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(stored))savedNames=stored.filter(name=>cars.some(car=>car.name===name))}catch{}
@@ -53,7 +53,7 @@ const undoNotice=document.createElement('div');undoNotice.className='shortlist-u
 shortlist.after(undoNotice);
 const brandStrip=document.createElement('section');brandStrip.className='brand-strip';brandStrip.setAttribute('aria-label','Manufacturers represented in the MUSAFIR sample fleet');
 brandStrip.innerHTML='<span class="brand-strip-label">IN THE SAMPLE FLEET</span><div class="brand-track"><div class="brand-track-group"><span>MAHINDRA</span><span>HYUNDAI</span><span>TOYOTA</span><span>HONDA</span><span>MARUTI SUZUKI</span></div><div class="brand-track-group" aria-hidden="true"><span>MAHINDRA</span><span>HYUNDAI</span><span>TOYOTA</span><span>HONDA</span><span>MARUTI SUZUKI</span></div></div>';
-fleetSection.after(brandStrip);
+fleetSection.after(brandStrip);brandStrip.hidden=!window.MUSAFIR_CONFIG.seedData.enabled;
 const savedList=shortlist.querySelector('.shortlist-list');
 const emptyShortlist=shortlist.querySelector('.shortlist-empty');
 const shortlistToggle=fleetTools.querySelector('.shortlist-toggle');
@@ -136,14 +136,14 @@ let pendingBookingCar=null;
 const readDemoAccount=()=>{try{return JSON.parse(localStorage.getItem('safar-demo-account')||'null')}catch{return null}};
 const readDemoProfile=()=>{try{return JSON.parse(localStorage.getItem('safar-demo-profile')||'null')}catch{return null}};
 const readDemoBookings=()=>{try{const bookings=JSON.parse(localStorage.getItem('safar-demo-bookings')||'[]');return Array.isArray(bookings)?bookings:[]}catch{return []}};
-let demoAccount=readDemoAccount();
-let demoProfile=readDemoProfile()||demoAccount;
+let demoAccount=window.MUSAFIR_CONFIG.seedData.enabled?readDemoAccount():null;
+let demoProfile=window.MUSAFIR_CONFIG.seedData.enabled?(readDemoProfile()||demoAccount):null;
 function renderMyBookings(){
   const panel=document.querySelector('#my-bookings');
   const list=document.querySelector('#my-bookings-list');
-  panel.hidden=!demoAccount;
+  panel.hidden=!demoAccount||!window.MUSAFIR_CONFIG.seedData.enabled;
   list.replaceChildren();
-  if(!demoAccount)return;
+  if(!demoAccount||!window.MUSAFIR_CONFIG.seedData.enabled)return;
   const bookings=readDemoBookings().filter(booking=>booking.email===demoAccount.email).slice().reverse();
   if(!bookings.length){
     const empty=document.createElement('p');empty.className='my-bookings-empty';
@@ -197,10 +197,12 @@ function renderDemoAccount(){
   continueButton.addEventListener('click',()=>{accountDialog.close();scrollToBooking()});
   const viewBookings=document.createElement('button');
   viewBookings.type='button';viewBookings.className='account-view-bookings';viewBookings.textContent=`VIEW MY BOOKINGS (${bookings.length})`;
+  historyTitle.hidden=!window.MUSAFIR_CONFIG.seedData.enabled;history.hidden=!window.MUSAFIR_CONFIG.seedData.enabled;viewBookings.hidden=!window.MUSAFIR_CONFIG.seedData.enabled;
   viewBookings.addEventListener('click',()=>{accountDialog.close();document.querySelector('#my-bookings').scrollIntoView({behavior:'smooth',block:'start'})});
   const logout=document.createElement('button');
   logout.type='button';logout.className='account-logout';logout.textContent='SIGN OUT';
   logout.addEventListener('click',()=>{
+    window.MusafirAuth.setSession(null);
     demoAccount=null;localStorage.removeItem('safar-demo-account');
     accountNote.textContent='You are signed out of this demo.';accountNote.classList.remove('is-success');
     renderDemoAccount();setAccountMode('login');
@@ -233,8 +235,19 @@ nav.querySelector('[data-account-open]').addEventListener('click',event=>{
 });
 accountDialog.querySelector('[data-dialog-close]').addEventListener('click',()=>accountDialog.close());
 accountDialog.addEventListener('click',event=>{if(event.target===accountDialog)accountDialog.close()});
-accountForm.addEventListener('submit',event=>{
+accountForm.addEventListener('submit',async event=>{
   event.preventDefault();if(!accountForm.reportValidity())return;
+  if(!window.MUSAFIR_CONFIG.seedData.enabled){
+    const submit=accountForm.querySelector('.account-submit');submit.disabled=true;accountNote.textContent='Connecting to your account…';
+    try {
+      const payload=accountMode==='signup'?{name:accountName.value.trim(),email:accountEmail.value.trim().toLowerCase(),password:accountPassword.value}:{email:accountEmail.value.trim().toLowerCase(),password:accountPassword.value};
+      const response=accountMode==='signup'?await window.MusafirAuth.register(payload):await window.MusafirAuth.login(payload);
+      const user=response.user||response;window.MusafirAuth.setSession(response.accessToken||response.token);
+      demoAccount={name:user.name||user.fullName||payload.email,email:user.email||payload.email};accountNote.textContent='Signed in. Your account service is connected.';accountNote.classList.add('is-success');renderDemoAccount();continueAfterSignIn();
+    } catch(error) { accountNote.textContent=error.message;accountNote.classList.remove('is-success'); }
+    finally { submit.disabled=false; }
+    return;
+  }
   const email=accountEmail.value.trim().toLowerCase();
   if(accountMode==='signup'){
     demoAccount={name:accountName.value.trim(),email};
@@ -295,7 +308,7 @@ function showBookingConfirmation(car){
     ['Return',activeBooking.returnDate],
     ['Duration',`${days} ${days===1?'day':'days'}`],
     ['Rate per day',`INR ${formatPrice(car.price)}`],
-    ['Estimated demo total',`INR ${formatPrice(activeBooking.total)}`,'booking-total'],
+    [window.MUSAFIR_CONFIG.seedData.enabled?'Estimated demo total':'Estimated total',`INR ${formatPrice(activeBooking.total)}`,'booking-total'],
   ];
   bookingSummary.replaceChildren();
   rows.forEach(([label,value,className])=>{
@@ -303,12 +316,12 @@ function showBookingConfirmation(car){
     const detail=document.createElement('dd');detail.textContent=value;if(className)detail.className=className;
     bookingSummary.append(term,detail);
   });
-  bookingNote.textContent='Demo only. No real reservation or payment will be made.';
+  bookingNote.textContent=window.MUSAFIR_CONFIG.seedData.enabled?'Demo only. No real reservation or payment will be made.':'Your request will be sent to the rental provider when confirmed.';
   bookingNote.classList.remove('is-success');
   document.querySelector('#booking-dialog-title').textContent='Review your trip.';
-  document.querySelector('.booking-dialog-intro').textContent='Check the details before confirming this demo request.';
+  document.querySelector('.booking-dialog-intro').textContent=window.MUSAFIR_CONFIG.seedData.enabled?'Check the details before confirming this demo request.':'Check your trip details before sending the booking request.';
   bookingViewAccount.hidden=true;
-  confirmBooking.disabled=false;confirmBooking.textContent='CONFIRM DEMO BOOKING';
+  confirmBooking.disabled=false;confirmBooking.textContent=window.MUSAFIR_CONFIG.seedData.enabled?'CONFIRM DEMO BOOKING':'SEND BOOKING REQUEST';
   bookingDialog.showModal();
 }
 function continueAfterSignIn(){
@@ -334,12 +347,13 @@ searchForm.addEventListener('submit',event=>{
   if(ret.value<=pickup.value){searchNote.textContent='Choose a return date after your pick-up date.';return}
   const form=new FormData(searchForm);const category=form.get('category');
   const matches=cars.filter(car=>category==='Any vehicle'||car.category===category);
-  searchNote.textContent=`${matches.length} demo ${category==='Any vehicle'?'vehicles':category+'s'} for ${form.get('city')}. Choose a car to review your trip; no reservation has been made.`;
+  searchNote.textContent=`${matches.length} ${window.MUSAFIR_CONFIG.seedData.enabled?'demo ':''}${category==='Any vehicle'?'vehicles':category+'s'} for ${form.get('city')}. Choose a car to review your trip; no reservation has been made.`;
   document.querySelector('#fleet').scrollIntoView({behavior:'smooth'});
   document.querySelector(`.filter[data-filter="${category==='Any vehicle'?'All':category}"]`)?.click();
 });
-confirmBooking.addEventListener('click',()=>{
+confirmBooking.addEventListener('click',async()=>{
   if(!activeBooking)return;
+  if(!window.MUSAFIR_CONFIG.seedData.enabled){confirmBooking.disabled=true;bookingNote.textContent='Sending your booking request…';try{await window.MusafirBookings.create({vehicleId:activeBooking.car.id||activeBooking.car.name,city:activeBooking.city,pickup:activeBooking.pickup,returnDate:activeBooking.returnDate});bookingNote.textContent='Your booking request was sent to the rental provider.';bookingNote.classList.add('is-success');confirmBooking.textContent='REQUEST SENT';}catch(error){bookingNote.textContent=error.message;confirmBooking.disabled=false;}return;}
   const reference=`MUSAFIR-${Date.now().toString(36).toUpperCase()}`;
   activeBooking.reference=reference;activeBooking.email=demoAccount.email;
   const bookings=readDemoBookings();bookings.push(activeBooking);
@@ -375,3 +389,4 @@ if(!reducedMotion){
   const moveImages=()=>{const viewHeight=window.innerHeight;parallaxItems.forEach(image=>{const bounds=image.parentElement.getBoundingClientRect();if(bounds.bottom>0&&bounds.top<viewHeight){const progress=(viewHeight-bounds.top)/(viewHeight+bounds.height);image.style.setProperty('--scroll-shift',`${(progress-.5)*34}px`)}});ticking=false};
   window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(moveImages);ticking=true}},{passive:true});moveImages();
 }
+})();
