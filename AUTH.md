@@ -2,9 +2,9 @@
 
 ## Read this before creating credentials
 
-This repository is currently a static HTML/CSS/JavaScript frontend. It does **not** contain a Django project, Django REST Framework (DRF), a MySQL connection, a Google Identity Services (GIS) button, a Google ID-token endpoint, or JWT refresh/logout endpoints. No Google or database credentials can activate those missing features by themselves.
+This repository is currently a static HTML/CSS/JavaScript frontend. The account dialog now includes the official Google Identity Services (GIS) button when a public client ID is configured. It can pass Google's ID-token credential to `POST /api/auth/google`. However, this repository does **not** contain a Django project, Django REST Framework (DRF), a MySQL connection, a Google ID-token verification endpoint, or JWT refresh/logout endpoints. The button alone cannot complete login; the backend endpoint must verify the token and return an application access token.
 
-The current account dialog is a local demonstration when `VITE_ENABLE_SEED_DATA=true`. Demo profiles are stored in this browser and are not real accounts. With seed data disabled, the frontend calls `POST /api/auth/login` and `POST /api/auth/register` (the `/api` prefix comes from `VITE_API_BASE_URL` in `.env.example`). Those endpoints must be supplied by a separately implemented backend. The frontend currently has no Google Login button and does not send Google credentials.
+The current account dialog is a local demonstration when `VITE_ENABLE_SEED_DATA=true`. Demo profiles are stored in this browser and are not real accounts. The Google button is rendered using Google's library if `VITE_GOOGLE_CLIENT_ID` is set. Seed mode deliberately does not submit Google credentials. With seed mode disabled, the frontend sends the Google ID-token credential to `POST /api/auth/google`; the `/api` prefix comes from `VITE_API_BASE_URL` in `.env.example`. This endpoint, like `POST /api/auth/login` and `POST /api/auth/register`, must be supplied by a separately implemented backend.
 
 This guide tells you how to prepare Google Cloud and credential values for a future Google sign-in integration. It also identifies what is and is not needed by this repository today. Google Console labels can change; use the official [Google Auth Platform setup guide](https://support.google.com/cloud/answer/15544987) if the console differs from these steps.
 
@@ -19,7 +19,7 @@ This guide tells you how to prepare Google Cloud and credential values for a fut
 7. Open **Clients** and choose **Create client** (or **Create OAuth client**). Select **Web application**.
 8. Give the OAuth client a descriptive name, such as `MUSAFIR local web` or `MUSAFIR production web`.
 9. Under **Authorized JavaScript origins**, add the exact browser origins that will show a Google button. For the current local server, use `http://localhost:5173`. Add `http://localhost:3000` only if you actually serve the frontend there. For production, use the actual frontend origin, for example `https://your-domain.com` or the Vercel hostname you use. An origin includes scheme, host, and optional port; it has no path. Do not add a trailing slash.
-10. **Authorized redirect URIs** are callback URLs used by redirect-based OAuth flows. The current MUSAFIR project has no Google flow and therefore has no callback URL to enter. For the recommended GIS Sign in with Google ID-token callback design, the page receives the credential and posts it to the backend with `fetch`; that design does not use an OAuth redirect URI. If a later implementation deliberately uses redirect UX or the OAuth authorization-code flow, add the exact callback URL implemented by that backend (for example `https://api.your-domain.com/api/auth/google/callback/`). Do not copy that example unless the code really exposes that callback.
+10. **Authorized redirect URIs** are callback URLs used by redirect-based OAuth flows. MUSAFIR's button uses the GIS popup callback and posts the ID-token credential to the expected backend with `fetch`; this popup flow does not use an OAuth redirect URI. The expected backend route is not implemented here. If a future implementation deliberately changes to redirect UX or the OAuth authorization-code flow, add the exact callback URL implemented by that backend (for example `https://api.your-domain.com/api/auth/google/callback/`). Do not copy that example unless the code really exposes that callback.
 11. Save/create the client. Copy the generated **Client ID** to a private setup note for now. Google may also show a **Client secret**; keep it private and only configure it on the server if the chosen server-side authorization-code exchange requires it. Never paste a client secret into HTML, JavaScript, a `VITE_` variable, GitHub, or a browser-visible runtime config.
 12. Repeat/configure appropriate entries for development and production. You may use separate OAuth clients for these environments to limit mistakes. Do not use localhost origins for the production client unless there is a specific development reason.
 
@@ -29,7 +29,7 @@ Official references: [Google Auth Platform setup](https://support.google.com/clo
 
 | Variable | Purpose | Obtain it from | Required for this repository today? | Required in a future implementation? |
 | --- | --- | --- | --- | --- |
-| `GOOGLE_CLIENT_ID` | Public identifier for the web OAuth client; used by GIS in the browser and checked as the token audience by the backend | Google Cloud → Google Auth Platform → Clients → your Web application client | No. There is no Google sign-in code yet. | Yes, for Google sign-in. It is not a secret, but only configure it in browser code through an explicitly public setting after the integration is implemented. |
+| `VITE_GOOGLE_CLIENT_ID` | Public identifier for the web OAuth client; used by the GIS button in the browser and checked as the token audience by the backend | Google Cloud → Google Auth Platform → Clients → your Web application client | Optional. Without it, the Google button reports that configuration is missing. | Required to render/use the Google button. It is public, not a secret; still restrict its authorized origins in Google Cloud. |
 | `GOOGLE_CLIENT_SECRET` | Confidential OAuth client credential used for a server-side authorization-code exchange | Displayed with the OAuth Web application client in Google Cloud | No. | Only if the implemented flow needs the server to exchange an authorization code. It is not required merely to validate a GIS ID token posted to a backend. Store it server-side only. |
 | `DJANGO_SECRET_KEY` | Signs/protects Django sessions and other framework security features | Generate a unique, random value using a trusted local secret generator | No Django application exists here. | Required if/when a Django backend is added. Keep different development and production values. |
 | `DB_NAME` | MySQL database/schema name | Your local or hosted MySQL provider | No database connection exists here. | Required if the future backend is configured to use MySQL. |
@@ -38,7 +38,7 @@ Official references: [Google Auth Platform setup](https://support.google.com/clo
 | `DB_HOST` | MySQL server hostname | Your MySQL provider | No. | Required for MySQL-backed Django. |
 | `DB_PORT` | MySQL TCP port (commonly `3306`) | Your MySQL provider | No. | Required for MySQL-backed Django. |
 
-In the current `.env.example`, the only variables are `VITE_API_BASE_URL` and `VITE_ENABLE_SEED_DATA`. These configure this static frontend; neither creates an OAuth client, Django server, MySQL database, or Google login. The frontend runtime exposes only the safe API URL and seed switch. Do not add secrets to `VITE_*` variables.
+In `.env.example`, the frontend variables are `VITE_API_BASE_URL`, `VITE_ENABLE_SEED_DATA`, `VITE_API_TIMEOUT_MS`, and `VITE_GOOGLE_CLIENT_ID`. The Google client ID is intentionally public and is shipped to the browser so GIS can render its official button. None of these variables creates a Django server, MySQL database, or Google token-verification endpoint. Do not add secrets to any `VITE_*` variable.
 
 ## C. Origins, redirects, and environment URLs
 
@@ -68,6 +68,8 @@ Current frontend `.env` example (these are the only variables the existing app r
 ```dotenv
 VITE_API_BASE_URL=http://localhost:8000/api
 VITE_ENABLE_SEED_DATA=true
+VITE_API_TIMEOUT_MS=10000
+VITE_GOOGLE_CLIENT_ID=
 ```
 
 Use plain `KEY=value` lines: no commas around a value, no `export`, and no surrounding quotes unless a specific parser requires them. Replace the URL with your actual API base. `true` enables the local demo; `false` makes the app request the configured API. Restart `npm run dev` after changing local environment settings. Run `npm run build` again after changing values used in a production build.
@@ -101,7 +103,7 @@ There is no `.env` file creation or Django restart command for this static-only 
 - [ ] OAuth Web application Client ID generated.
 - [ ] Authorized JavaScript origins configured for the actual development/production frontends.
 - [ ] Redirect URI added only if the implemented OAuth flow uses a redirect callback.
-- [ ] `GOOGLE_CLIENT_ID` stored in the correct private/public configuration after Google integration is implemented.
+- [ ] `VITE_GOOGLE_CLIENT_ID` set to the Web client ID in local `.env` and production frontend environment settings.
 - [ ] `GOOGLE_CLIENT_SECRET` stored server-side only if the chosen flow requires it.
 - [ ] Django backend and its Google-token verification endpoint implemented (not present now).
 - [ ] MySQL credentials configured only if a MySQL-backed Django service is implemented.
@@ -128,13 +130,13 @@ There is no `.env` file creation or Django restart command for this static-only 
 
 ## Credentials I Need to Configure Manually
 
-For the current frontend-only project, **no Google, Django, or MySQL credentials are required**. The current optional frontend values are `VITE_API_BASE_URL` (the backend API URL, if you have one) and `VITE_ENABLE_SEED_DATA` (use `true` for the local demo or `false` to call a backend). Their example values are in `.env.example`.
+For the current frontend-only project, `VITE_GOOGLE_CLIENT_ID` is needed to render the Google button. Completing sign-in also requires a backend at `VITE_API_BASE_URL` that verifies Google's credential; that endpoint is not implemented here. No Django or MySQL credentials are required by this repository today. `VITE_ENABLE_SEED_DATA` controls the local demo (`true`) or backend requests (`false`). The frontend examples are in `.env.example`.
 
 If you later implement the named services, you will need to configure the following yourself. Do not share the values with the frontend or commit them to Git:
 
 | `.env` variable | Where to obtain it | Mandatory? |
 | --- | --- | --- |
-| `GOOGLE_CLIENT_ID` | Google Cloud Console → Google Auth Platform → Clients → Web application | Required for a future Google sign-in implementation; unused today. |
+| `VITE_GOOGLE_CLIENT_ID` | Google Cloud Console → Google Auth Platform → Clients → Web application | Required for the browser Google button; public value, currently used by the frontend. Backend verification still needs implementation. |
 | `GOOGLE_CLIENT_SECRET` | The same Google OAuth Web client | Conditional: only if the selected server-side authorization-code exchange requires it. Not required just to verify a GIS ID token. Unused today. |
 | `DJANGO_SECRET_KEY` | Generate securely for the future Django backend; use a separate value per environment | Required only if/when Django is added. |
 | `DB_NAME` | MySQL database provider/administrator | Required only if/when the backend uses MySQL. |
@@ -143,4 +145,4 @@ If you later implement the named services, you will need to configure the follow
 | `DB_HOST` | MySQL database provider | Required only if/when the backend uses MySQL. |
 | `DB_PORT` | MySQL provider (often `3306`) | Required only if/when the backend uses MySQL. |
 
-The companion `AUTHENTICATION_SETUP.md` points to this guide and summarizes the implemented account flow. There is still no Django backend. Keep both guides aligned with `.env.example` and update them when a real Google/Django implementation is added.
+The companion `AUTHENTICATION_SETUP.md` points to this guide and summarizes the implemented account flow. There is still no Django/backend Google verifier. Keep both guides aligned with `.env.example` and update them when the server-side token verification endpoint is implemented.

@@ -127,6 +127,41 @@ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeNav))
 const accountDialog=document.querySelector('#account-dialog');
 const accountForm=document.querySelector('#account-form');
 const accountNote=document.querySelector('#account-note');
+const googleSignInNote=document.querySelector('#google-signin-note');
+let googleLibraryPromise=null,googleButtonRendered=false;
+async function renderGoogleSignIn(){
+  if(document.querySelector('#google-signin-section').hidden)return;
+  const clientId=window.MUSAFIR_CONFIG.googleClientId;
+  if(!clientId){googleSignInNote.textContent='Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID and rebuild/restart.';return;}
+  if(googleButtonRendered)return;
+  googleSignInNote.textContent='Loading Google sign-in…';
+  try{
+    if(!window.google?.accounts?.id){
+      if(!googleLibraryPromise)googleLibraryPromise=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;
+        script.onload=resolve;script.onerror=()=>reject(new Error('Google sign-in could not load. Check your network connection.'));
+        document.head.append(script);
+      });
+      await googleLibraryPromise;
+    }
+    window.google.accounts.id.initialize({client_id:clientId,callback:async credentialResponse=>{
+      if(!credentialResponse.credential)return;
+      if(window.MUSAFIR_CONFIG.seedData.enabled){googleSignInNote.textContent='Google credentials were not sent. Set VITE_ENABLE_SEED_DATA=false and connect the backend Google verification endpoint to finish sign-in.';return;}
+      googleSignInNote.textContent='Verifying your Google account…';
+      try{
+        const response=await window.MusafirAuth.googleLogin(credentialResponse.credential);
+        const token=response.accessToken||response.token;if(!token)throw new Error('The authentication service did not return an application access token.');
+        const user=response.user||response;window.MusafirAuth.setSession(token);
+        demoAccount={name:user.name||user.fullName||user.email||'MUSAFIR member',email:user.email||''};
+        googleSignInNote.textContent='Google sign-in successful.';accountNote.textContent='Your account is connected.';accountNote.classList.add('is-success');
+        renderDemoAccount();continueAfterSignIn();
+      }catch(error){googleSignInNote.textContent=error.message;}
+    }});
+    const holder=document.querySelector('#google-signin-button');holder.replaceChildren();
+    window.google.accounts.id.renderButton(holder,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'rectangular',width:Math.min(360,Math.floor(holder.parentElement.clientWidth))});
+    googleButtonRendered=true;googleSignInNote.textContent='';
+  }catch(error){googleSignInNote.textContent=error.message;}
+}
 const accountSession=document.querySelector('#account-session');
 const accountName=accountForm.elements.name;
 const accountEmail=accountForm.elements.email;
@@ -174,6 +209,7 @@ function renderDemoAccount(){
   accountSession.hidden=!demoAccount;
   accountForm.hidden=Boolean(demoAccount);
   document.querySelector('.account-tabs').hidden=Boolean(demoAccount);
+  document.querySelector('#google-signin-section').hidden=Boolean(demoAccount);
   renderMyBookings();
   if(!demoAccount)return;
   const detail=document.createElement('div');
@@ -205,7 +241,7 @@ function renderDemoAccount(){
     window.MusafirAuth.setSession(null);
     demoAccount=null;localStorage.removeItem('safar-demo-account');
     accountNote.textContent='You are signed out of this demo.';accountNote.classList.remove('is-success');
-    renderDemoAccount();setAccountMode('login');
+    renderDemoAccount();setAccountMode('login');renderGoogleSignIn();
   });
   accountSession.append(detail,historyTitle,history,continueButton,viewBookings,logout);
 }
@@ -231,7 +267,7 @@ nav.querySelector('[data-account-open]').addEventListener('click',event=>{
     accountNote.classList.add('is-success');
   }else setAccountMode('login');
   if(demoAccount)accountEmail.value=demoAccount.email;
-  if(!accountDialog.open)accountDialog.showModal();
+  if(!accountDialog.open){accountDialog.showModal();renderGoogleSignIn();}
 });
 accountDialog.querySelector('[data-dialog-close]').addEventListener('click',()=>accountDialog.close());
 accountDialog.addEventListener('click',event=>{if(event.target===accountDialog)accountDialog.close()});
@@ -296,7 +332,7 @@ function showBookingConfirmation(car){
   if(!demoAccount){
     pendingBookingCar=car;setAccountMode('signup');
     accountNote.textContent='Create a demo account or log in to continue with this trip.';
-    if(!accountDialog.open)accountDialog.showModal();
+    if(!accountDialog.open){accountDialog.showModal();renderGoogleSignIn();}
     return;
   }
   const days=Math.round((Date.parse(ret.value)-Date.parse(pickup.value))/86400000);

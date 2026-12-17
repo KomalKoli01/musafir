@@ -44,7 +44,7 @@ http.createServer((req, res) => {
   const relative = requested === '/' ? 'index.html' : requested.replace(/^\/+/, '');
   if (relative === 'runtime-config.js') {
     const env = readEnvFile();
-    const config = { apiBaseUrl: env.VITE_API_BASE_URL || '', seedData: { enabled: !/^(false|0|no)$/i.test(env.VITE_ENABLE_SEED_DATA || 'true') }, timeoutMs: 10000, endpoints: { vehicles: '/vehicles', bookings: '/bookings', login: '/auth/login', register: '/auth/register' } };
+    const config = { apiBaseUrl: env.VITE_API_BASE_URL || '', googleClientId: env.VITE_GOOGLE_CLIENT_ID || '', seedData: { enabled: !/^(false|0|no)$/i.test(env.VITE_ENABLE_SEED_DATA || 'true') }, timeoutMs: Number(env.VITE_API_TIMEOUT_MS) || 10000, endpoints: { vehicles: '/vehicles', bookings: '/bookings', login: '/auth/login', register: '/auth/register', googleLogin: '/auth/google' } };
     res.writeHead(200, { 'Content-Type': types['.js'], 'Cache-Control': 'no-store' }).end(`window.MUSAFIR_CONFIG = ${JSON.stringify(config)};`);
     return;
   }

@@ -1,1 +1,1 @@
-window.MUSAFIR_CONFIG = {"apiBaseUrl":"","seedData":{"enabled":true},"timeoutMs":10000,"endpoints":{"vehicles":"/vehicles","bookings":"/bookings","login":"/auth/login","register":"/auth/register"}};
+window.MUSAFIR_CONFIG = {"apiBaseUrl":"http://localhost:8000/api","googleClientId":"669874572800-fkljbkbc1i52pbp6um4jl0ubain4i04f.apps.googleusercontent.com","seedData":{"enabled":true},"timeoutMs":12000,"endpoints":{"vehicles":"/vehicles","bookings":"/bookings","login":"/auth/login","register":"/auth/register","googleLogin":"/auth/google"}};

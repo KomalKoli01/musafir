@@ -145,6 +145,12 @@ body{background:var(--safar-jet);color:var(--safar-cream)}
 .account-field input{background:var(--safar-obsidian);color:var(--safar-cream);border-color:var(--safar-border)}
 .account-field input:focus{border-color:var(--safar-rose)}
 .account-tabs{border-color:var(--safar-border)}
+.account-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font:600 8px/1 var(--sans);letter-spacing:.16em}
+.account-divider::before,.account-divider::after{height:1px;flex:1;content:"";background:var(--safar-border)}
+.google-signin-wrap{display:flex;min-height:42px;justify-content:center;align-items:center}
+.google-signin-wrap #google-signin-button{min-height:40px}
+.google-signin-note{min-height:16px;margin:8px 0 0;color:var(--muted);font:400 10px/1.5 var(--sans);text-align:center}
+.google-signin-note:empty{display:none}
 .account-tab.is-active{color:var(--safar-rose);border-color:var(--safar-rose)}
 .booking-summary dt{color:var(--muted)}
 .booking-summary .booking-total{color:var(--safar-rose)}

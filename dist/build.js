@@ -46,10 +46,11 @@ for (const file of files) {
 
 const env = loadEnv();
 const apiBaseUrl = env.VITE_API_BASE_URL || '';
+const googleClientId = env.VITE_GOOGLE_CLIENT_ID || '';
 const seedEnabled = !/^(false|0|no)$/i.test(env.VITE_ENABLE_SEED_DATA || 'true');
 fs.writeFileSync(path.join(output, 'runtime-config.js'), `window.MUSAFIR_CONFIG = ${JSON.stringify({
-  apiBaseUrl, seedData: { enabled: seedEnabled }, timeoutMs: 10000,
-  endpoints: { vehicles: '/vehicles', bookings: '/bookings', login: '/auth/login', register: '/auth/register' }
+  apiBaseUrl, googleClientId, seedData: { enabled: seedEnabled }, timeoutMs: Number(env.VITE_API_TIMEOUT_MS) || 10000,
+  endpoints: { vehicles: '/vehicles', bookings: '/bookings', login: '/auth/login', register: '/auth/register', googleLogin: '/auth/google' }
 })};\n`);
 
 console.log(`Built MUSAFIR site into ${path.relative(root, output)}/`);
